@@ -1,0 +1,14 @@
+{
+  "name": "social-media-dashboard",
+  "version": "1.0.0",
+  "description": "Social Media Dashboard - MERN + Redis + Socket.IO",
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "dev": "start /b cmd /c \"cd server && npm run dev\" && cd client && npm run dev",
+    "install-all": "cd client && npm install && cd ../server && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --light-cyan: #E0FBFC;
+    --columbia-blue: #C2DFE3;
+    --cadet-gray: #9DB4C0;
+    --slate-gray: #5C6B73;
+    --gunmetal: #253237;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f0f7f8;
+    color: var(--gunmetal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-cyan);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cadet-gray);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--slate-gray);
+}
+
+/* Tailwind component utilities */
+@layer components {
+    .glass-card {
+        @apply bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg;
+        border: 1px solid rgba(194, 223, 227, 0.5);
+    }
+
+    .glass-sidebar {
+        @apply backdrop-blur-xl;
+        background-color: rgba(37, 50, 55, 0.95);
+    }
+
+    .metric-card {
+        @apply bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 ease-out;
+        border: 1px solid #C2DFE3;
+    }
+
+    .btn-primary {
+        @apply px-4 py-2 font-bold rounded-lg transition-colors duration-200;
+        background-color: #C2DFE3;
+        color: #253237;
+    }
+
+    .btn-primary:hover {
+        background-color: #ffffff;
+    }
+
+    .btn-secondary {
+        @apply px-4 py-2 font-bold rounded-lg transition-colors duration-200;
+        background-color: #253237;
+        color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5C6B73;
+    }
+
+    .input-field {
+        @apply w-full px-4 py-3 rounded-xl transition-all duration-200;
+        background-color: rgba(224, 251, 252, 0.5);
+        border: 1px solid #C2DFE3;
+        color: #253237;
+    }
+
+    .input-field::placeholder {
+        color: #9DB4C0;
+    }
+
+    .input-field:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(194, 223, 227, 0.5);
+        border-color: transparent;
+    }
+
+    .notification-badge {
+        @apply absolute top-2 right-2 w-2 h-2 rounded-full;
+        background-color: #ef4444;
+        border: 2px solid white;
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #253237, #5C6B73, #9DB4C0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .shimmer-bg {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 2s linear infinite;
+    }
+}
+
+/* ===== DARK MODE (all plain CSS, no @apply) ===== */
+
+.dark body {
+    background-color: #0f1419;
+    color: #e0e0e0;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #1a2228;
+}
+
+.dark .glass-card {
+    background-color: rgba(30, 42, 48, 0.8);
+    border-color: rgba(55, 75, 85, 0.5);
+}
+
+.dark .glass-sidebar {
+    background-color: rgba(15, 20, 25, 0.95);
+}
+
+.dark .metric-card {
+    background-color: #1e2a30;
+    border-color: #374b55;
+}
+
+.dark .metric-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark .btn-primary {
+    background-color: rgba(194, 223, 227, 0.8);
+    color: #253237;
+}
+
+.dark .btn-primary:hover {
+    background-color: #C2DFE3;
+}
+
+.dark .btn-secondary {
+    background-color: #374b55;
+}
+
+.dark .btn-secondary:hover {
+    background-color: #4a6070;
+}
+
+.dark .input-field {
+    background-color: rgba(30, 42, 48, 0.5);
+    border-color: #374b55;
+    color: #f0f0f0;
+}
+
+.dark .input-field::placeholder {
+    color: #6b7d88;
+}
+
+.dark .input-field:focus {
+    box-shadow: 0 0 0 2px rgba(194, 223, 227, 0.3);
+}
+
+.dark .notification-badge {
+    border-color: #1e2a30;
+}
+
+.dark .shimmer-bg {
+    background: linear-gradient(90deg, #1a1a2e 25%, #2a2a3e 50%, #1a1a2e 75%);
+    background-size: 200% 100%;
+}
+
+/* Dark mode overrides for Tailwind utility classes used in components */
+.dark .bg-white {
+    background-color: #1e2a30 !important;
+}
+
+.dark .bg-white\/70 {
+    background-color: rgba(30, 42, 48, 0.7) !important;
+}
+
+.dark .text-gunmetal {
+    color: #e0e8ec !important;
+}
+
+.dark .text-slate-gray {
+    color: #9DB4C0 !important;
+}
+
+.dark .text-cadet-gray {
+    color: #7a9aaa !important;
+}
+
+.dark .border-columbia-blue\/30,
+.dark .border-columbia-blue\/20,
+.dark .border-columbia-blue\/50 {
+    border-color: rgba(55, 75, 85, 0.5) !important;
+}
+
+.dark .bg-light-cyan\/20,
+.dark .bg-light-cyan\/30,
+.dark .bg-light-cyan\/50 {
+    background-color: rgba(30, 42, 48, 0.5) !important;
+}
+
+.dark .bg-gradient-to-br {
+    background-image: none !important;
+    background-color: #0f1419 !important;
+}
+
+.dark .bg-gradient-to-r {
+    background-image: none !important;
+    background-color: #1a2530 !important;
+}
+
+.dark .bg-columbia-blue\/30 {
+    background-color: rgba(55, 75, 85, 0.3) !important;
+}
+
+/* Page transitions */
+.page-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
